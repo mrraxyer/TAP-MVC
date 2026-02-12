@@ -16,6 +16,7 @@ public class Main {
                 "Calculadora de Años Bisiestos",
                 "Comparador de Palabras",
                 "Dibujador de Rectángulo",
+                "Dibujador de Hexágono",
                 "Salir"
         };
 
@@ -52,14 +53,17 @@ public class Main {
                     new RectanguloController(vistaConsola).iniciar();
                     break;
                 case 10:
+                    new HexagonoController(vistaConsola).iniciar();
+                    break;
+                case 11:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 10) {
+            if (opcion != 11) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 10);
+        } while (opcion != 11);
 
         // Cerrar recursos
         vistaConsola.cerrar();
