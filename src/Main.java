@@ -12,6 +12,7 @@ public class Main {
                 "Calculadora de Circunferencia",
                 "Calculadora de Edad",
                 "Desglosador de Dinero",
+                "Tabla de Cuadrados y Cubos",
                 "Salir"
         };
 
@@ -51,17 +52,25 @@ public class Main {
                     break;
 
                 case 6:
+                    // Crear y usar el controlador de cuadrado y cubo
+                    CuadradoYCuboController cuadradoYCuboController = new CuadradoYCuboController(vistaConsola);
+                    cuadradoYCuboController.iniciar();
+                    break;
+
+                case 7:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 6) {
+            if (opcion != 7) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 6);
+        } while (opcion != 7);
 
         // Cerrar recursos
         vistaConsola.cerrar();
     }
 }
+
+
 
