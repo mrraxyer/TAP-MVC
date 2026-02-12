@@ -15,6 +15,7 @@ public class Main {
                 "Tabla de Cuadrados y Cubos",
                 "Calculadora de Años Bisiestos",
                 "Comparador de Palabras",
+                "Dibujador de Rectángulo",
                 "Salir"
         };
 
@@ -48,14 +49,17 @@ public class Main {
                     new ComparadorPalabrasController(vistaConsola).iniciar();
                     break;
                 case 9:
+                    new RectanguloController(vistaConsola).iniciar();
+                    break;
+                case 10:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 9) {
+            if (opcion != 10) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 9);
+        } while (opcion != 10);
 
         // Cerrar recursos
         vistaConsola.cerrar();
