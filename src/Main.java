@@ -2,6 +2,7 @@ import Views.VistaConsola;
 import Controllers.TemperaturaController;
 import Controllers.DivisaController;
 import Controllers.CircunferenciaController;
+import Controllers.EdadPersonaController;
 
 public class Main {
     static void main(String[] args) {
@@ -12,6 +13,7 @@ public class Main {
             "Conversor de Temperatura",
             "Conversor de Divisas",
             "Calculadora de Circunferencia",
+            "Calculadora de Edad",
             "Salir"
         };
 
@@ -39,14 +41,20 @@ public class Main {
                     break;
 
                 case 4:
+                    // Crear y usar el controlador de edad
+                    EdadPersonaController edadPersonaController = new EdadPersonaController(vistaConsola);
+                    edadPersonaController.iniciar();
+                    break;
+
+                case 5:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 4) {
+            if (opcion != 5) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 4);
+        } while (opcion != 5);
 
         // Cerrar recursos
         vistaConsola.cerrar();

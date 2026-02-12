@@ -1,4 +1,5 @@
 package Views;
+
 import java.util.Scanner;
 
 public class VistaConsola {
@@ -42,6 +43,10 @@ public class VistaConsola {
 
     public void mostrarExito(String mensaje) {
         System.out.println("Éxito: " + mensaje);
+    }
+
+    public void mostrarInfo(String mensaje) {
+        System.out.println("Info: " + mensaje);
     }
 
     public int mostrarMenu(String titulo, String[] opciones) {
