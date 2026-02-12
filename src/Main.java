@@ -18,6 +18,7 @@ public class Main {
                 "Dibujador de Rectángulo",
                 "Dibujador de Hexágono",
                 "Calculador de Hora en Reloj",
+                "Calculador de Rango",
                 "Salir"
         };
 
@@ -60,14 +61,17 @@ public class Main {
                     new CalculoHoraController(vistaConsola).iniciar();
                     break;
                 case 12:
+                    new CalculoRangoController(vistaConsola).iniciar();
+                    break;
+                case 13:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 12) {
+            if (opcion != 13) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 12);
+        } while (opcion != 13);
 
         // Cerrar recursos
         vistaConsola.cerrar();
