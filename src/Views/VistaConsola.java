@@ -4,7 +4,7 @@ import java.util.Scanner;
 
 public class VistaConsola {
     private final Scanner scanner = new Scanner(System.in);
-    private static final String SEPARADOR = "=".repeat(50);
+    private static final String SEPARADOR = "-".repeat(10);
 
     public double pedirDato(String mensaje) {
         System.out.print(mensaje);

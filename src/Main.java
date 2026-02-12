@@ -1,8 +1,5 @@
+import Controllers.*;
 import Views.VistaConsola;
-import Controllers.TemperaturaController;
-import Controllers.DivisaController;
-import Controllers.CircunferenciaController;
-import Controllers.EdadPersonaController;
 
 public class Main {
     static void main(String[] args) {
@@ -10,11 +7,12 @@ public class Main {
         VistaConsola vistaConsola = new VistaConsola();
 
         String[] opciones = {
-            "Conversor de Temperatura",
-            "Conversor de Divisas",
-            "Calculadora de Circunferencia",
-            "Calculadora de Edad",
-            "Salir"
+                "Conversor de Temperatura",
+                "Conversor de Divisas",
+                "Calculadora de Circunferencia",
+                "Calculadora de Edad",
+                "Desglosador de Dinero",
+                "Salir"
         };
 
         int opcion;
@@ -47,14 +45,20 @@ public class Main {
                     break;
 
                 case 5:
+                    // Crear y usar el controlador de desglose
+                    DesgloseController desgloseController = new DesgloseController(vistaConsola);
+                    desgloseController.iniciar();
+                    break;
+
+                case 6:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 5) {
+            if (opcion != 6) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 5);
+        } while (opcion != 6);
 
         // Cerrar recursos
         vistaConsola.cerrar();
