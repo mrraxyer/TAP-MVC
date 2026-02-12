@@ -13,6 +13,7 @@ public class Main {
                 "Calculadora de Edad",
                 "Desglosador de Dinero",
                 "Tabla de Cuadrados y Cubos",
+                "Calculadora de Años Bisiestos",
                 "Salir"
         };
 
@@ -22,50 +23,35 @@ public class Main {
 
             switch (opcion) {
                 case 1:
-                    // Crear y usar el controlador de temperatura
-                    TemperaturaController temperaturaController = new TemperaturaController(vistaConsola);
-                    temperaturaController.iniciar();
+                    new TemperaturaController(vistaConsola).iniciar();
                     break;
-
                 case 2:
-                    // Crear y usar el controlador de divisa
-                    DivisaController divisaController = new DivisaController(vistaConsola);
-                    divisaController.iniciar();
+                    new DivisaController(vistaConsola).iniciar();
                     break;
-
                 case 3:
-                    // Crear y usar el controlador de circunferencia
-                    CircunferenciaController circunferenciaController = new CircunferenciaController(vistaConsola);
-                    circunferenciaController.iniciar();
+                    new CircunferenciaController(vistaConsola).iniciar();
                     break;
-
                 case 4:
-                    // Crear y usar el controlador de edad
-                    EdadPersonaController edadPersonaController = new EdadPersonaController(vistaConsola);
-                    edadPersonaController.iniciar();
+                    new EdadPersonaController(vistaConsola).iniciar();
                     break;
-
                 case 5:
-                    // Crear y usar el controlador de desglose
-                    DesgloseController desgloseController = new DesgloseController(vistaConsola);
-                    desgloseController.iniciar();
+                    new DesgloseController(vistaConsola).iniciar();
                     break;
-
                 case 6:
-                    // Crear y usar el controlador de cuadrado y cubo
-                    CuadradoYCuboController cuadradoYCuboController = new CuadradoYCuboController(vistaConsola);
-                    cuadradoYCuboController.iniciar();
+                    new CuadradoYCuboController(vistaConsola).iniciar();
                     break;
-
                 case 7:
+                    new AniosBisiestosController(vistaConsola).iniciar();
+                    break;
+                case 8:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 7) {
+            if (opcion != 8) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 7);
+        } while (opcion != 8);
 
         // Cerrar recursos
         vistaConsola.cerrar();
