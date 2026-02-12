@@ -14,6 +14,7 @@ public class Main {
                 "Desglosador de Dinero",
                 "Tabla de Cuadrados y Cubos",
                 "Calculadora de Años Bisiestos",
+                "Comparador de Palabras",
                 "Salir"
         };
 
@@ -44,19 +45,24 @@ public class Main {
                     new AniosBisiestosController(vistaConsola).iniciar();
                     break;
                 case 8:
+                    new ComparadorPalabrasController(vistaConsola).iniciar();
+                    break;
+                case 9:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 8) {
+            if (opcion != 9) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 8);
+        } while (opcion != 9);
 
         // Cerrar recursos
         vistaConsola.cerrar();
     }
 }
+
+
 
 
 

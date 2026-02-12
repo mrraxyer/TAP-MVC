@@ -30,7 +30,15 @@ public class VistaConsola {
 
     public String pedirTexto(String mensaje) {
         System.out.print(mensaje);
-        return scanner.nextLine();
+        if (scanner.hasNextLine()) {
+            String linea = scanner.nextLine();
+            if (linea.isEmpty()) {
+                return scanner.nextLine();
+            } else {
+                return linea;
+            }
+        }
+        return "";
     }
 
     public void mostrarMensaje(String mensaje) {
