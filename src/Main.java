@@ -17,6 +17,7 @@ public class Main {
                 "Comparador de Palabras",
                 "Dibujador de Rectángulo",
                 "Dibujador de Hexágono",
+                "Calculador de Hora en Reloj",
                 "Salir"
         };
 
@@ -56,14 +57,17 @@ public class Main {
                     new HexagonoController(vistaConsola).iniciar();
                     break;
                 case 11:
+                    new CalculoHoraController(vistaConsola).iniciar();
+                    break;
+                case 12:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 11) {
+            if (opcion != 12) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 11);
+        } while (opcion != 12);
 
         // Cerrar recursos
         vistaConsola.cerrar();
