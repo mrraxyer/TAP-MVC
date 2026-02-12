@@ -19,6 +19,7 @@ public class Main {
                 "Dibujador de Hexágono",
                 "Calculador de Hora en Reloj",
                 "Calculador de Rango",
+                "Máquina de Alimentos",
                 "Salir"
         };
 
@@ -64,14 +65,17 @@ public class Main {
                     new CalculoRangoController(vistaConsola).iniciar();
                     break;
                 case 13:
+                    new MaquinaAlimentosController(vistaConsola).iniciar();
+                    break;
+                case 14:
                     vistaConsola.mostrarExito("Programa Finalizado");
                     break;
             }
 
-            if (opcion != 13) {
+            if (opcion != 14) {
                 vistaConsola.pausa();
             }
-        } while (opcion != 13);
+        } while (opcion != 14);
 
         // Cerrar recursos
         vistaConsola.cerrar();
