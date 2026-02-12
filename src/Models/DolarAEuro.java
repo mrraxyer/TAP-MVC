@@ -22,13 +22,4 @@ public final class DolarAEuro extends Divisa {
     public String obtenerMensajeConversion() {
         return obtenerMensajeConversion(dolares, euros);
     }
-
-    // Getters
-    public double getDolares() {
-        return dolares;
-    }
-
-    public double getEuros() {
-        return euros;
-    }
 }

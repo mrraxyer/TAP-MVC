@@ -18,8 +18,7 @@ public final class CalculoHora extends Conversion {
         this.horasASumar = horasASumar;
 
         // Calcular la hora final usando módulo 12
-        int resultado = ((horaActual - 1 + horasASumar) % 12) + 1;
-        this.horaFinal = resultado;
+        this.horaFinal = ((horaActual - 1 + horasASumar) % 12) + 1;
     }
 
     public String obtenerResultado() {
@@ -39,18 +38,5 @@ public final class CalculoHora extends Conversion {
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
-    }
-
-    // Getters
-    public int getHoraActual() {
-        return horaActual;
-    }
-
-    public int getHorasASumar() {
-        return horasASumar;
-    }
-
-    public int getHoraFinal() {
-        return horaFinal;
     }
 }

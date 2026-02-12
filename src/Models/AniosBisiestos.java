@@ -4,7 +4,7 @@ public final class AniosBisiestos extends Conversion {
     private final int anioInicio;
     private final int anioFin;
     private final int cantidadBisiestos;
-    private final int[] anosBisiestos;
+    private final int[] aniosBisiestos;
 
     public AniosBisiestos(int anioInicio, int anioFin) {
         if (anioInicio > anioFin) {
@@ -16,30 +16,27 @@ public final class AniosBisiestos extends Conversion {
 
         // Contar y almacenar los años bisiestos
         java.util.List<Integer> lista = new java.util.ArrayList<>();
-        for (int ano = anioInicio; ano <= anioFin; ano++) {
-            if (esBisiesto(ano)) {
-                lista.add(ano);
+        for (int anio = anioInicio; anio <= anioFin; anio++) {
+            if (esBisiesto(anio)) {
+                lista.add(anio);
             }
         }
 
         this.cantidadBisiestos = lista.size();
-        this.anosBisiestos = new int[cantidadBisiestos];
+        this.aniosBisiestos = new int[cantidadBisiestos];
         for (int i = 0; i < cantidadBisiestos; i++) {
-            this.anosBisiestos[i] = lista.get(i);
+            this.aniosBisiestos[i] = lista.get(i);
         }
     }
 
-    private boolean esBisiesto(int ano) {
-        if (ano % 400 == 0) {
+    private boolean esBisiesto(int anio) {
+        if (anio % 400 == 0) {
             return true;  // Múltiplo de 400 bisiesto
         }
-        if (ano % 100 == 0) {
+        if (anio % 100 == 0) {
             return false;  // Múltiplo de 100 (pero no 400) no bisiesto
         }
-        if (ano % 4 == 0) {
-            return true;  // Múltiplo de 4 bisiesto
-        }
-        return false;  // No cumple ninguna condición no bisiesto
+        return anio % 4 == 0;  // Múltiplo de 4 bisiesto
     }
 
     public String obtenerResumen() {
@@ -59,7 +56,7 @@ public final class AniosBisiestos extends Conversion {
             sb.append("No hay años bisiestos en este período\n");
         } else {
             for (int i = 0; i < cantidadBisiestos; i++) {
-                sb.append(anosBisiestos[i]);
+                sb.append(aniosBisiestos[i]);
                 if ((i + 1) % 10 == 0) {  // 10 años por línea
                     sb.append("\n");
                 } else if (i < cantidadBisiestos - 1) {
@@ -83,22 +80,5 @@ public final class AniosBisiestos extends Conversion {
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
-    }
-
-    // Getters
-    public int getanioInicio() {
-        return anioInicio;
-    }
-
-    public int getanioFin() {
-        return anioFin;
-    }
-
-    public int getCantidadBisiestos() {
-        return cantidadBisiestos;
-    }
-
-    public int[] getAnosBisiestos() {
-        return anosBisiestos;
     }
 }

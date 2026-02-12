@@ -44,10 +44,6 @@ public final class CalculoRango extends Conversion {
         return sb.toString();
     }
 
-    public double getRangoValor() {
-        return rango;
-    }
-
     @Override
     public double convertir(double valor) {
         return valor;
@@ -56,22 +52,5 @@ public final class CalculoRango extends Conversion {
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
-    }
-
-    // Getters
-    public double[] getDatos() {
-        return datos;
-    }
-
-    public double getValorMinimo() {
-        return valorMinimo;
-    }
-
-    public double getValorMaximo() {
-        return valorMaximo;
-    }
-
-    public double getRango() {
-        return rango;
     }
 }

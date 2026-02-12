@@ -16,9 +16,7 @@ public final class RectanguloAsteriscos extends Conversion {
         StringBuilder sb = new StringBuilder();
 
         for (int i = 0; i < altura; i++) {
-            for (int j = 0; j < ancho; j++) {
-                sb.append("*");
-            }
+            sb.append("*".repeat(Math.max(0, ancho)));
             sb.append("\n");
         }
 
@@ -37,14 +35,5 @@ public final class RectanguloAsteriscos extends Conversion {
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
-    }
-
-    // Getters
-    public int getAltura() {
-        return altura;
-    }
-
-    public int getAncho() {
-        return ancho;
     }
 }

@@ -5,7 +5,7 @@ import java.util.List;
 
 public final class MaquinaAlimentos extends Conversion {
     private final char producto;
-    private final int precioProduto;
+    private final int precioProducto;
     private final int totalIngresado;
     private final int vuelto;
     private final List<Integer> monedasVuelto;
@@ -21,31 +21,27 @@ public final class MaquinaAlimentos extends Conversion {
         }
 
         this.producto = Character.toUpperCase(producto);
-        this.precioProduto = obtenerPrecio(this.producto);
+        this.precioProducto = obtenerPrecio(this.producto);
         this.totalIngresado = calcularTotal(monedas);
 
-        if (totalIngresado < precioProduto) {
+        if (totalIngresado < precioProducto) {
             throw new IllegalArgumentException(
                     String.format("Dinero insuficiente. Ingresó $%d, se requiere $%d",
-                            totalIngresado, precioProduto)
+                            totalIngresado, precioProducto)
             );
         }
 
-        this.vuelto = totalIngresado - precioProduto;
+        this.vuelto = totalIngresado - precioProducto;
         this.monedasVuelto = calcularVuelto(this.vuelto);
     }
 
     private int obtenerPrecio(char producto) {
-        switch (producto) {
-            case 'A':
-                return PRECIO_A;
-            case 'B':
-                return PRECIO_B;
-            case 'C':
-                return PRECIO_C;
-            default:
-                throw new IllegalArgumentException("Producto desconocido");
-        }
+        return switch (producto) {
+            case 'A' -> PRECIO_A;
+            case 'B' -> PRECIO_B;
+            case 'C' -> PRECIO_C;
+            default -> throw new IllegalArgumentException("Producto desconocido");
+        };
     }
 
     private int calcularTotal(int[] monedas) {
@@ -92,7 +88,7 @@ public final class MaquinaAlimentos extends Conversion {
         StringBuilder sb = new StringBuilder();
 
         sb.append(String.format("Elija producto: %c%n", producto));
-        sb.append(String.format("Precio del producto: $%d%n", precioProduto));
+        sb.append(String.format("Precio del producto: $%d%n", precioProducto));
         sb.append(String.format("Dinero ingresado: $%d%n", totalIngresado));
         sb.append(String.format("Vuelto: $%d%n", vuelto));
         sb.append("Monedas del vuelto:\n");
@@ -112,26 +108,5 @@ public final class MaquinaAlimentos extends Conversion {
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
-    }
-
-    // Getters
-    public char getProducto() {
-        return producto;
-    }
-
-    public int getPrecioProduto() {
-        return precioProduto;
-    }
-
-    public int getTotalIngresado() {
-        return totalIngresado;
-    }
-
-    public int getVuelto() {
-        return vuelto;
-    }
-
-    public List<Integer> getMonedasVuelto() {
-        return monedasVuelto;
     }
 }

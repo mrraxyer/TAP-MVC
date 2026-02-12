@@ -2,8 +2,7 @@ import Controllers.*;
 import Views.VistaConsola;
 
 public class Main {
-    static void main(String[] args) {
-        // Crear la vista de consola
+    static void main() {
         VistaConsola vistaConsola = new VistaConsola();
 
         String[] opciones = {

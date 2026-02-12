@@ -33,21 +33,8 @@ public final class Circunferencia extends Geometria {
 
     public String obtenerMensajeGeometria() {
         return String.format("Radio: %.2f%n" +
-                           "Longitud de la circunferencia: %.2f%n" +
-                           "Área incluida dentro: %.2f",
-                           radio, longitud, area);
-    }
-
-    // Getters
-    public double getRadio() {
-        return radio;
-    }
-
-    public double getLongitud() {
-        return longitud;
-    }
-
-    public double getArea() {
-        return area;
+                        "Longitud de la circunferencia: %.2f%n" +
+                        "Área incluida dentro: %.2f",
+                radio, longitud, area);
     }
 }

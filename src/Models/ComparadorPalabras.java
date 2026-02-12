@@ -53,33 +53,4 @@ public final class ComparadorPalabras extends Conversion {
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
     }
-
-    // Getters
-    public String getPalabra1() {
-        return palabra1;
-    }
-
-    public String getPalabra2() {
-        return palabra2;
-    }
-
-    public int getLongitud1() {
-        return longitud1;
-    }
-
-    public int getLongitud2() {
-        return longitud2;
-    }
-
-    public String getPalabraMasLarga() {
-        return palabraMasLarga;
-    }
-
-    public int getDiferencia() {
-        return diferencia;
-    }
-
-    public boolean sonIguales() {
-        return diferencia == 0;
-    }
 }

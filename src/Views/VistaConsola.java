@@ -86,15 +86,7 @@ public class VistaConsola {
         scanner.nextLine();
     }
 
-    public void limpiarPantalla() {
-        for (int i = 0; i < 50; i++) {
-            System.out.println();
-        }
-    }
-
     public void cerrar() {
-        if (scanner != null) {
-            scanner.close();
-        }
+        scanner.close();
     }
 }

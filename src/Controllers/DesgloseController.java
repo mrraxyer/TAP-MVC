@@ -26,7 +26,7 @@ public class DesgloseController {
         vista.mostrarSeparador();
         vista.mostrarMensaje("DESGLOSADOR DE DINERO");
         vista.mostrarSeparador();
-        vista.mostrarInfo("Denomaciones disponibles: $100, $50, $20, $10, $5, $0.50, $1");
+        vista.mostrarInfo("Denominaciones disponibles: $100, $50, $20, $10, $5, $0.50, $1");
         vista.mostrarInfo("Cantidad máxima: $4,499.99");
         vista.mostrarSeparador();
 

@@ -1,13 +1,11 @@
 package Models;
 
 public final class CuadradoYCubo extends Conversion {
-    private final int numeroInicial;
     private final int[] numeros;
     private final int[] cuadrados;
     private final int[] cubos;
 
     public CuadradoYCubo(int numeroInicial) {
-        this.numeroInicial = numeroInicial;
         this.numeros = new int[5];
         this.cuadrados = new int[5];
         this.cubos = new int[5];
@@ -44,22 +42,5 @@ public final class CuadradoYCubo extends Conversion {
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
-    }
-
-    // Getters
-    public int getNumeroInicial() {
-        return numeroInicial;
-    }
-
-    public int[] getNumeros() {
-        return numeros;
-    }
-
-    public int[] getCuadrados() {
-        return cuadrados;
-    }
-
-    public int[] getCubos() {
-        return cubos;
     }
 }

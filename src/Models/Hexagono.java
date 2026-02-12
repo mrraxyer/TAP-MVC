@@ -53,9 +53,4 @@ public final class Hexagono extends Conversion {
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
         return "";
     }
-
-    // Getter
-    public int getLado() {
-        return lado;
-    }
 }

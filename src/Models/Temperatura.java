@@ -16,19 +16,11 @@ public final class Temperatura extends Conversion {
 
     @Override
     public String obtenerMensajeConversion(double valorOriginal, double valorConvertido) {
-        return String.format("%.2f grados celsius son %.2f grados fahrenheit", valorOriginal, valorConvertido);
+        return String.format("%.2f grados Celsius son %.2f grados Fahrenheit", valorOriginal, valorConvertido);
     }
 
     public String obtenerMensajeConversion() {
         return obtenerMensajeConversion(celsius, fahrenheit);
-    }
-
-    public double getCelsius() {
-        return celsius;
-    }
-
-    public double getFahrenheit() {
-        return fahrenheit;
     }
 }
 
